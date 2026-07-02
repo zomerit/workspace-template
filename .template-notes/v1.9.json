@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "version": "v1.9",
+  "released": "2026-07-02",
+  "title": "Automated End-to-End Testing Support",
+  "summary": "The template now includes built-in support for end-to-end testing, allowing AI agents to write and run automated user journey tests against your app.",
+  "highlights": [
+    {
+      "kind": "feature",
+      "text": "AI agents can now write automated tests that simulate real user journeys through your app"
+    },
+    {
+      "kind": "feature",
+      "text": "Visual snapshot testing added to catch unintended screen-level changes before they ship"
+    }
+  ],
+  "breaking": []
+}
