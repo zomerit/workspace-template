@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "version": "v1.4",
+  "released": "2026-06-15",
+  "title": "Cleaner App Updates Going Forward",
+  "summary": "Template release notes are now kept separate from your app, so updating the template will no longer overwrite or interfere with your team's own files.",
+  "highlights": [
+    {
+      "kind": "improvement",
+      "text": "Template release notes no longer get mixed into your app when you update."
+    }
+  ],
+  "breaking": []
+}

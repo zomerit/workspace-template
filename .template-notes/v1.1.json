@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "version": "v1.1",
+  "released": "2026-06-03",
+  "title": "One-Command Project Creation",
+  "summary": "You can now create a fully set-up project with a single command instead of running multiple setup steps manually.",
+  "highlights": [
+    {
+      "kind": "feature",
+      "text": "Create a new project with one command — no manual steps required"
+    },
+    {
+      "kind": "feature",
+      "text": "Each project gets a unique ID, useful for databases and config references"
+    },
+    {
+      "kind": "improvement",
+      "text": "New projects are automatically saved as a git repo with an initial commit"
+    },
+    {
+      "kind": "improvement",
+      "text": "Setup script finds your templates automatically if stored in the standard location"
+    }
+  ],
+  "breaking": []
+}

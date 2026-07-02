@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "version": "v1.8",
+  "released": "2026-06-27",
+  "title": "Streamlined Agent Documentation",
+  "summary": "Internal AI agent guidance files have been consolidated and cleaned up, reducing template overhead with no changes to app functionality.",
+  "highlights": [
+    {
+      "kind": "improvement",
+      "text": "Agent documentation reorganized for a leaner, easier-to-maintain template."
+    }
+  ],
+  "breaking": []
+}

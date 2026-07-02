@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "version": "v1.2",
+  "released": "2026-06-03",
+  "title": "Unified Project Identity Tracking",
+  "summary": "All project and template version information is now stored in one place, making it easier to track which template versions your app is built on.",
+  "highlights": [
+    {
+      "kind": "improvement",
+      "text": "Project name, ID, and template versions are all stored in one file"
+    },
+    {
+      "kind": "improvement",
+      "text": "New projects are set up with more details filled in automatically"
+    },
+    {
+      "kind": "breaking",
+      "text": "Template version is no longer tracked in a separate hidden file at the workspace root"
+    }
+  ],
+  "breaking": [
+    "The workspace root no longer uses a separate .base-version file to track the template version. This information is now stored inside package.json under templateVersions.workspace. If you have any scripts or processes that read .base-version from the workspace root, update them to read from package.json instead."
+  ]
+}

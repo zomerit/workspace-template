@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "version": "v1.7",
+  "released": "2026-06-25",
+  "title": "Automatic Code Formatting on Save",
+  "summary": "Code is now automatically cleaned up and consistently formatted whenever your team writes or saves files, reducing style inconsistencies without any manual effort.",
+  "highlights": [
+    {
+      "kind": "feature",
+      "text": "Code is automatically formatted every time a file is saved or edited."
+    },
+    {
+      "kind": "improvement",
+      "text": "Formatting is also enforced before any code is committed, keeping the codebase consistent."
+    }
+  ],
+  "breaking": []
+}

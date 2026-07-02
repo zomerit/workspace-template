@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "version": "v1.6",
+  "released": "2026-06-23",
+  "title": "Smarter Theming and Component Guidance",
+  "summary": "This update improves how the AI assistant applies colours, icons, and UI components, making apps more consistent across light and dark modes with less manual effort.",
+  "highlights": [
+    {
+      "kind": "improvement",
+      "text": "Dark mode colours now update automatically using smart theme tokens, no manual overrides needed."
+    },
+    {
+      "kind": "improvement",
+      "text": "The assistant now consistently uses shared UI building blocks instead of building elements from scratch."
+    },
+    {
+      "kind": "improvement",
+      "text": "Icons are managed through a single registry, keeping the app consistent and lightweight."
+    },
+    {
+      "kind": "improvement",
+      "text": "Guidelines for splitting large, complex screens into smaller parts are now clearer."
+    },
+    {
+      "kind": "fix",
+      "text": "Setup instructions for environment secrets are now clearer and easier to follow."
+    }
+  ],
+  "breaking": []
+}
