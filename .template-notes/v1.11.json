@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "version": "v1.11",
+  "released": "2026-07-09",
+  "impact": "visible",
+  "title": "Projects Start Without Backend",
+  "summary": "New projects are now created in a lightweight design stage with only the web app, and the backend is added later when the project moves to the build stage.",
+  "highlights": [
+    {
+      "kind": "feature",
+      "text": "New projects start in design mode with no backend, keeping setup simple."
+    },
+    {
+      "kind": "improvement",
+      "text": "Backend is added later, only when a project transitions from design to build."
+    },
+    {
+      "kind": "improvement",
+      "text": "Dependency versions are now locked for more consistent installs across machines."
+    }
+  ],
+  "breaking": []
+}
