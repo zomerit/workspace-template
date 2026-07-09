@@ -1,12 +1,14 @@
 #!/usr/bin/env bash
-# create-project.sh — bootstrap a new project from all three templates.
+# create-project.sh — bootstrap a new project from the workspace + web templates.
+#
+# The api app is intentionally NOT created here — a new project starts in the design
+# stage with no backend. api/ is bootstrapped later, at the design→build transition.
 #
 # Usage:
 #   ./create-project.sh <project-name> [projects-dir]
 #
 # Env vars (all optional — args and sibling-detection take priority):
 #   PROJECTS_DIR       — where projects are created  (default: ~/projects)
-#   API_TEMPLATE_DIR   — api-template clone path     (default: sibling of this repo)
 #   WEB_TEMPLATE_DIR   — web-template clone path     (default: sibling of this repo)
 #
 # Examples:
@@ -34,17 +36,13 @@ PROJECTS_DIR="${PROJECTS_DIR/#\~/$HOME}"   # expand ~ manually (safe in all shel
 TMPL="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SIBLING_DIR="$(dirname "$TMPL")"
 
-API_TMPL="${API_TEMPLATE_DIR:-$SIBLING_DIR/api-template}"
 WEB_TMPL="${WEB_TEMPLATE_DIR:-$SIBLING_DIR/web-template}"
 
-for label in "api-template:$API_TMPL" "web-template:$WEB_TMPL"; do
-  tname="${label%%:*}"; tpath="${label##*:}"
-  [[ -d "$tpath" ]] || {
-    echo "Error: $tname not found at $tpath"
-    echo "Clone it first:  git clone git@github.com:farhadjalali/${tname}.git $tpath"
-    exit 1
-  }
-done
+[[ -d "$WEB_TMPL" ]] || {
+  echo "Error: web-template not found at $WEB_TMPL"
+  echo "Clone it first:  git clone git@github.com:farhadjalali/web-template.git $WEB_TMPL"
+  exit 1
+}
 
 # ── generate ID ──────────────────────────────────────────────────────────────
 
@@ -55,15 +53,15 @@ TARGET="${PROJECTS_DIR}/${FOLDER_NAME}"
 echo "Creating project: $FOLDER_NAME"
 echo "  Location : $TARGET"
 echo "  Templates: $TMPL"
-echo "             $API_TMPL"
 echo "             $WEB_TMPL"
 echo ""
 
 mkdir -p "$PROJECTS_DIR"
 
 # ── bootstrap ────────────────────────────────────────────────────────────────
+# No api-template arg → api/ is not created (added later at design→build).
 
-"$TMPL/bootstrap.sh" "$TARGET" "$API_TMPL" "$WEB_TMPL"
+"$TMPL/bootstrap.sh" "$TARGET" "$WEB_TMPL"
 
 # ── write project identity into package.json ─────────────────────────────────
 
@@ -101,4 +99,5 @@ echo "Customize:"
 echo "  $TARGET/CLAUDE.md      ← set project name + description"
 echo "  $TARGET/package.json   ← already has name + projectId + templateVersions"
 echo "  $TARGET/web/index.html ← set <title>"
-echo "  $TARGET/api/.env       ← copy from api/.env.sample, set DATABASE_URL + PROJECT_NAME=$NAME"
+echo ""
+echo "  (api/ is created later, when the project migrates from design to build)"
