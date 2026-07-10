@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "version": "v2.0",
+  "released": "2026-07-10",
+  "impact": "internal",
+  "title": "Release Notes Housekeeping Update",
+  "summary": "This update adds internal release notes documentation for the latest template version with no changes to app functionality.",
+  "highlights": [
+    {
+      "kind": "improvement",
+      "text": "Release notes are now included with each template update for better transparency."
+    }
+  ],
+  "breaking": []
+}
