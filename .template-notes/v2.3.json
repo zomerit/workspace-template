@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "version": "v2.3",
+  "released": "2026-08-14",
+  "impact": "internal",
+  "title": "Automatic Icon Registry Upkeep",
+  "summary": "The template now automatically keeps icon lists accurate whenever AI assistance edits your code, preventing icons from silently displaying the wrong symbol.",
+  "highlights": [
+    {
+      "kind": "improvement",
+      "text": "Icons always display correctly after AI-assisted edits, no manual steps needed."
+    }
+  ],
+  "breaking": []
+}
