@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "version": "v2.9",
+  "released": "2026-08-31",
+  "impact": "internal",
+  "title": "Automatic Code Cleanup on Save",
+  "summary": "The template now automatically tidies up code style and removes unused clutter whenever developers save their work, keeping the codebase consistently clean without extra effort.",
+  "highlights": [
+    {
+      "kind": "improvement",
+      "text": "Code is automatically cleaned up each time a developer commits changes."
+    },
+    {
+      "kind": "feature",
+      "text": "A single command now checks code quality across the entire project at once."
+    }
+  ],
+  "breaking": []
+}
