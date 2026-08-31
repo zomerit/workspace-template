@@ -2,15 +2,14 @@
   "name": "my-project",
   "private": true,
   "version": "0.1.0",
-  "workspaces": [
-    "api",
-    "web"
-  ],
+  "workspaces": ["api", "web"],
   "scripts": {
     "web:dev": "npm -w web run dev",
     "api:dev": "npm -w api run dev",
     "prepare": "husky",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "lint": "npm run lint --workspaces --if-present",
+    "lint:fix": "npm run lint --workspaces --if-present -- --fix"
   },
   "devDependencies": {
     "@playwright/test": "^1.54.0",
@@ -19,6 +18,7 @@
     "prettier": "^3.8.4"
   },
   "lint-staged": {
-    "*.{ts,tsx,js,jsx,json,css,md}": "prettier --write"
+    "*.{ts,tsx,js,jsx}": ["bash scripts/eslint-fix.sh", "prettier --write"],
+    "*.{json,css,md}": "prettier --write"
   }
 }
