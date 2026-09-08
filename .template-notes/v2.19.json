@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "version": "v2.19",
+  "released": "2026-09-08",
+  "impact": "internal",
+  "title": "Cleaner File Handling Setup",
+  "summary": "Uploaded files stored locally during development are now automatically excluded from version control, keeping the project repository clean.",
+  "highlights": [
+    {
+      "kind": "improvement",
+      "text": "Locally uploaded files are no longer accidentally included in code commits"
+    }
+  ],
+  "breaking": []
+}
