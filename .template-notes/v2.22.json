@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "version": "v2.22",
+  "released": "2026-09-10",
+  "impact": "internal",
+  "title": "Automated test servers on startup",
+  "summary": "End-to-end tests now automatically start the app's servers when needed, so tests no longer fail just because a developer forgot to start the app first.",
+  "highlights": [
+    {
+      "kind": "fix",
+      "text": "Tests no longer fail with a connection error when the app isn't running."
+    },
+    {
+      "kind": "improvement",
+      "text": "Running tests locally is simpler — no need to start the app manually first."
+    }
+  ],
+  "breaking": []
+}
