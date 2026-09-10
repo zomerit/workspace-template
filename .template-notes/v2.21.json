@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "version": "v2.21",
+  "released": "2026-09-10",
+  "impact": "internal",
+  "title": "Automated Tests Target Correct App",
+  "summary": "End-to-end tests now reliably point at your own project's app instead of accidentally testing a different project running at the same time.",
+  "highlights": [
+    {
+      "kind": "fix",
+      "text": "Automated journey tests now always run against your own app, not another project's."
+    }
+  ],
+  "breaking": []
+}
