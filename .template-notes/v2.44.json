@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "version": "v2.44",
+  "released": "2026-09-18",
+  "impact": "internal",
+  "title": "Upgrade Instructions Clarified",
+  "summary": "The upgrade guide now shows the correct version number and explains that all three template layers always share the same version tag.",
+  "highlights": [
+    {
+      "kind": "improvement",
+      "text": "Upgrade instructions now clearly show all templates share one version number"
+    }
+  ],
+  "breaking": []
+}
