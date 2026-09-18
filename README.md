@@ -4,20 +4,20 @@ Root scaffold for a project workspace that uses `api-template` + `web-template`.
 
 ## What's included
 
-| Path | Purpose |
-|---|---|
-| `create-project.sh` | **One-command project creator** — bootstrap a named+id workspace |
-| `bootstrap.sh` | Low-level: install this template into an existing target dir |
-| `upgrade.sh` | 3-way merge sync (works for all three template layers) |
-| `package.json` | npm workspaces (`api`, `web`) + dev scripts |
-| `.gitignore` | Comprehensive monorepo ignore rules |
-| `.prettierrc` | Shared formatter config |
-| `.vscode/` | Editor settings + tasks |
-| `CLAUDE.md` | Claude Code instructions (edit per project) |
-| `.claude/web.md` | Web conventions (force-replaced on upgrade) |
-| `.claude/api.md` | API conventions (force-replaced on upgrade) |
-| `.claude/agent.md` | Agent conventions |
-| `.claude/launch.json` | Claude Code debugger launch configs |
+| Path                  | Purpose                                                          |
+| --------------------- | ---------------------------------------------------------------- |
+| `create-project.sh`   | **One-command project creator** — bootstrap a named+id workspace |
+| `bootstrap.sh`        | Low-level: install this template into an existing target dir     |
+| `upgrade.sh`          | 3-way merge sync (works for all three template layers)           |
+| `package.json`        | npm workspaces (`api`, `web`) + dev scripts                      |
+| `.gitignore`          | Comprehensive monorepo ignore rules                              |
+| `.prettierrc`         | Shared formatter config                                          |
+| `.vscode/`            | Editor settings + tasks                                          |
+| `CLAUDE.md`           | Claude Code instructions (edit per project)                      |
+| `.claude/web.md`      | Web conventions (force-replaced on upgrade)                      |
+| `.claude/api.md`      | API conventions (force-replaced on upgrade)                      |
+| `.claude/agent.md`    | Agent conventions                                                |
+| `.claude/launch.json` | Claude Code debugger launch configs                              |
 
 ---
 
@@ -84,13 +84,13 @@ WEB_TEMPLATE_DIR=~/code/web-template \
 
 ## Customize after creation
 
-| File | What to change |
-|---|---|
-| `CLAUDE.md` | Project name + description |
-| `package.json` | `"name"` field |
-| `web/index.html` | `<title>` |
-| `api/.env` | Copy from `api/.env.sample`; set `DATABASE_URL`, `PROJECT_NAME` |
-| `.claude/launch.json` | Adjust ports if needed (defaults: web=5173, api=3400) |
+| File                  | What to change                                                  |
+| --------------------- | --------------------------------------------------------------- |
+| `CLAUDE.md`           | Project name + description                                      |
+| `package.json`        | `"name"` field                                                  |
+| `web/index.html`      | `<title>`                                                       |
+| `api/.env`            | Copy from `api/.env.sample`; set `DATABASE_URL`, `PROJECT_NAME` |
+| `.claude/launch.json` | Adjust ports if needed (defaults: web=5173, api=3400)           |
 
 ---
 
@@ -104,10 +104,13 @@ cd ~/templates/api-template       && git pull
 cd ~/templates/web-template       && git pull
 
 cd ~/projects/my-app-a1b2c3d4
-./upgrade.sh .    ~/templates/workspace-template v1.1   # root files
-./upgrade.sh api/ ~/templates/api-template       v1.1   # backend
-./upgrade.sh web/ ~/templates/web-template       v1.1   # frontend
+./upgrade.sh .    ~/templates/workspace-template v2.44   # root files
+./upgrade.sh api/ ~/templates/api-template       v2.44   # backend
+./upgrade.sh web/ ~/templates/web-template       v2.44   # frontend
 ```
+
+Releases are **lockstep**: all three templates carry the same platform tag, so
+pass the one version to all three layers.
 
 `src/_internal/` and `.claude/*.md` are always replaced wholesale.
 All other files are 3-way merged — conflicts only surface on genuine overlap.
