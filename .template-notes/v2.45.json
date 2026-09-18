@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "version": "v2.45",
+  "released": "2026-09-18",
+  "impact": "internal",
+  "title": "Documentation Correction Only",
+  "summary": "This release corrects a metadata error in the previous version's release notes and includes no changes to the app itself.",
+  "highlights": [
+    {
+      "kind": "fix",
+      "text": "Corrected an error in the previous release notes classification."
+    }
+  ],
+  "breaking": []
+}
