@@ -11,8 +11,8 @@ Brief description of the project.
 
 @.claude/agent.md
 
-> The frontend (`web.md`) and backend (`api.md`) conventions are not kept in this repo.
-> They are versioned with their own templates — `web.md` in `web-template`, `api.md` in
-> `api-template` — and injected into the agent at runtime, pinned to the project's template
-> version (see RFC 0032, Agent Knowledge Layer). They are intentionally not bootstrapped into
-> projects.
+Each app keeps its own conventions beside its code — `web/.claude/web.md`, `api/.claude/api.md`
+and, when the project has an iOS app, `ios/.claude/ios.md` — imported by that app's `CLAUDE.md`,
+so Claude Code loads them when it reads a file in that folder. They arrive with platform updates;
+don't edit them here. The Studio Agent receives the same docs, pinned to the project's platform
+version.
