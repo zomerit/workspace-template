@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "version": "v2.82",
+  "released": "2026-09-26",
+  "impact": "internal",
+  "title": "Cleaner Test Output Tracking",
+  "summary": "Test result files generated during automated testing are no longer accidentally saved to your project's code history.",
+  "highlights": [
+    {
+      "kind": "fix",
+      "text": "Automated test output files are no longer committed to your project history."
+    }
+  ],
+  "breaking": []
+}
