@@ -75,6 +75,17 @@ git -C "$TEMPLATE" diff --name-status "$OLD" "$NEW" | while IFS=$'\t' read -r st
   esac
 done
 
+# ── untrack generated output ─────────────────────────────────────────────────
+# Playwright's output was once missing from the root .gitignore, so projects committed it on
+# every e2e run. The merge above adds the ignore lines; files already in the index stay tracked
+# regardless, so drop them from it here. Idempotent — a no-op once they're gone.
+
+# The workspace root only — a platform update passes it as an absolute path, not `.`.
+ROOT="$(git -C "$TARGET_DIR" rev-parse --show-toplevel 2>/dev/null || true)"
+if [[ -n "$ROOT" && "$(cd "$TARGET_DIR" && pwd -P)" == "$(cd "$ROOT" && pwd -P)" ]]; then
+  git -C "$ROOT" rm -r --cached --quiet --ignore-unmatch -- test-results playwright-report blob-report || true
+fi
+
 # ── record new version ────────────────────────────────────────────────────────
 
 if [[ "$TARGET" == "." || "$TARGET" == "" ]]; then

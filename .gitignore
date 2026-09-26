@@ -51,6 +51,9 @@ api/.files/
 coverage/
 .nyc_output/
 junit.xml
+test-results/
+playwright-report/
+blob-report/
 
 # =============================================================================
 # CACHES & TOOLS
