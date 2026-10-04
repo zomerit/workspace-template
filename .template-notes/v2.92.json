@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "version": "v2.92",
+  "released": "2026-10-04",
+  "impact": "internal",
+  "title": "Website guidelines now documented",
+  "summary": "Internal documentation has been added to define the rules and standards AI assistants must follow when building or editing your website.",
+  "highlights": [
+    {
+      "kind": "improvement",
+      "text": "AI assistants now follow clearer rules when working on your website"
+    }
+  ],
+  "breaking": []
+}
