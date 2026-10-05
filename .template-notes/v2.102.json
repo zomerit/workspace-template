@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "version": "v2.102",
+  "released": "2026-10-05",
+  "impact": "internal",
+  "title": "Automated Quality Checks Configuration",
+  "summary": "The template now includes built-in guidance for setting up automated quality checks that run before your app goes live.",
+  "highlights": [
+    {
+      "kind": "feature",
+      "text": "Define custom automated checks that must pass before your app goes live"
+    }
+  ],
+  "breaking": []
+}
