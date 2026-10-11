@@ -12,6 +12,9 @@
 # Base version source:
 #   .  (workspace root) → package.json templateVersions.workspace
 #   api/ or web/        → <target>/.base-version  (written by their bootstrap.sh)
+#
+# Never replaces or deletes a file the project changed since OLD: text is 3-way merged, and a
+# changed binary, or a changed file the template deletes, stays as it is — printed as `KEPT: <path>`.
 set -euo pipefail
 
 TARGET="${1%/}"   # normalise: strip trailing slash
@@ -45,11 +48,33 @@ is_ignored() {
   return 1
 }
 
+# True while the project's file is byte-for-byte what the template shipped at OLD — the only
+# state in which the template may replace or delete it. Anything else is the project's own work
+# (an icon made on the Icons page, a rewritten manifest): it is kept and printed as `KEPT: <path>`.
+# `--no-filters` hashes the bytes on disk, not what the project's LFS/eol filters would store.
+# Usage: is_pristine <path in the project> [<path at OLD>, when the template renamed it]
+is_pristine() {
+  [[ -f "$TARGET_DIR/$1" ]] || return 1
+  local shipped
+  shipped="$(git -C "$TEMPLATE" rev-parse --verify --quiet "$OLD:${2:-$1}")" || return 1
+  [[ "$(git hash-object --no-filters "$TARGET_DIR/$1")" == "$shipped" ]]
+}
+
 # ── 3-way merge ───────────────────────────────────────────────────────────────
 
 git -C "$TEMPLATE" diff --name-status "$OLD" "$NEW" | while IFS=$'\t' read -r status f rest; do
-  # renames (Rxx old new): treat as delete-old + add-new
-  if [[ "$status" == R* ]]; then rm -f "$TARGET_DIR/$f"; f="$rest"; status="A"; fi
+  from="$f"
+  # renames (Rxx old new): an untouched file just moves; one the project changed moves with
+  # the rename and takes the template's edit as a merge at its new path
+  if [[ "$status" == R* ]]; then
+    f="$rest"; status="A"
+    if is_ignored "$from"; then :
+    elif [[ "$from" == src/_internal/* || "$from" == _internal/* ]] || is_pristine "$from"; then rm -f "$TARGET_DIR/$from"
+    elif [[ -e "$TARGET_DIR/$from" && ! -e "$TARGET_DIR/$f" ]]; then
+      mkdir -p "$TARGET_DIR/$(dirname "$f")"; mv "$TARGET_DIR/$from" "$TARGET_DIR/$f"; status="M"
+    elif [[ -e "$TARGET_DIR/$from" ]]; then echo "KEPT: $from"
+    fi
+  fi
   is_ignored "$f" && continue
 
   # _internal: always take the template's version wholesale (never merged)
@@ -60,14 +85,18 @@ git -C "$TEMPLATE" diff --name-status "$OLD" "$NEW" | while IFS=$'\t' read -r st
   fi
 
   case "$status" in
-    D) rm -f "$TARGET_DIR/$f" 2>/dev/null || true ;;
+    D) if is_pristine "$f"; then rm -f "$TARGET_DIR/$f"
+       elif [[ -e "$TARGET_DIR/$f" ]]; then echo "KEPT: $f"; fi ;;
     A) mkdir -p "$TARGET_DIR/$(dirname "$f")"
        [[ -e "$TARGET_DIR/$f" ]] || git -C "$TEMPLATE" show "$NEW:$f" > "$TARGET_DIR/$f" ;;
-    M|T) if git -C "$TEMPLATE" diff --numstat "$OLD" "$NEW" -- "$f" | grep -q '^-'; then
-           git -C "$TEMPLATE" show "$NEW:$f" > "$TARGET_DIR/$f"; continue
+    M|T) # binaries show '-' in numstat and can't be merged: the template's copy replaces only its own
+         if git -C "$TEMPLATE" diff --numstat "$OLD" "$NEW" -- "$f" | grep -q '^-'; then
+           if [[ ! -e "$TARGET_DIR/$f" ]] || is_pristine "$f" "$from"; then git -C "$TEMPLATE" show "$NEW:$f" > "$TARGET_DIR/$f"
+           else echo "KEPT: $f"; fi
+           continue
          fi
          base=$(mktemp); theirs=$(mktemp)
-         git -C "$TEMPLATE" show "$OLD:$f" > "$base"   2>/dev/null || :
+         git -C "$TEMPLATE" show "$OLD:$from" > "$base" 2>/dev/null || :
          git -C "$TEMPLATE" show "$NEW:$f" > "$theirs" 2>/dev/null || :
          if [[ ! -e "$TARGET_DIR/$f" ]]; then cp "$theirs" "$TARGET_DIR/$f"
          else git merge-file "$TARGET_DIR/$f" "$base" "$theirs" || echo "CONFLICT: $f"; fi
