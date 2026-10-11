@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "version": "v2.107",
+  "released": "2026-10-11",
+  "impact": "internal",
+  "title": "Safer Template Upgrades",
+  "summary": "The upgrade process now protects any files your team has customized, merging template changes intelligently instead of overwriting your work.",
+  "highlights": [
+    {
+      "kind": "improvement",
+      "text": "Your customized files are never overwritten or deleted during a template upgrade."
+    },
+    {
+      "kind": "improvement",
+      "text": "Template updates are now merged into your files rather than replacing them outright."
+    },
+    {
+      "kind": "feature",
+      "text": "The upgrade now clearly flags any files it chose to keep unchanged instead of updating."
+    }
+  ],
+  "breaking": []
+}
