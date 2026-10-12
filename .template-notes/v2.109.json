@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "version": "v2.109",
+  "released": "2026-10-12",
+  "impact": "visible",
+  "title": "Publish website from its own page",
+  "summary": "The website can now be published directly from the Website section, independently of any app publish.",
+  "highlights": [
+    {
+      "kind": "feature",
+      "text": "Publish your website on its own, without publishing any apps."
+    }
+  ],
+  "breaking": []
+}
