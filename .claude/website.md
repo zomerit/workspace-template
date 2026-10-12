@@ -16,9 +16,9 @@ reason for it, so it loads fast and search engines and AI assistants can read it
 workspace member of the project, published on its own address beside the apps (`www.<project>…`).
 Content is Markdown or MDX in the repo — no CMS, no server rendering, no Astro adapters.
 
-## The contract — what publish, preview and checkup rely on
+## The contract — what publish and preview rely on
 
-Keep these true. Checkup's _Website_ check verifies them, and a website that breaks one cannot be
+Keep these true. Publishing the website checks them first, and a website that breaks one cannot be
 published reliably. Starting from the project's own starter, they already hold.
 
 1. The folder is listed in the root `package.json` `workspaces`.
@@ -83,6 +83,13 @@ theme tokens on purpose; they are different products with different typography.
   can never disagree with the page.
 - Never write claims the business didn't give you (awards, years in business, certifications,
   reviews). If a page needs a fact you don't have, leave a clearly marked gap and ask.
+
+## Publishing
+
+The owner publishes the website from Website › Publish; a website change needs no app publish.
+Never run a deploy or publish command yourself, and never tell the owner to publish the apps for a
+website change. When a turn changes the website, the owner is offered **Publish website** at the end
+of your answer.
 
 ## Preview, build and verification
 
