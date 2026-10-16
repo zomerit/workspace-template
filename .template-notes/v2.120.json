@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "version": "v2.120",
+  "released": "2026-10-16",
+  "impact": "internal",
+  "title": "Automated account screen testing",
+  "summary": "Automated tests were added behind the scenes to verify that the account profile screen works correctly, with no changes to the app itself.",
+  "highlights": [
+    {
+      "kind": "improvement",
+      "text": "Account profile screen is now covered by automated quality checks"
+    }
+  ],
+  "breaking": []
+}
