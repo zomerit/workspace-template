@@ -2,9 +2,14 @@
   "schema": 1,
   "version": "v2.136",
   "released": "2026-10-29",
-  "impact": "visible",
-  "title": "v2.136",
-  "summary": "",
-  "highlights": [],
+  "impact": "internal",
+  "title": "Upgrade version tracking corrected",
+  "summary": "A bug in the upgrade tool that could cause your project to report an outdated template version has been fixed.",
+  "highlights": [
+    {
+      "kind": "fix",
+      "text": "Template version is now always reported accurately after an upgrade."
+    }
+  ],
   "breaking": []
 }
