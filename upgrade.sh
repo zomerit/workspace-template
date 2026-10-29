@@ -10,8 +10,11 @@
 #   ~/templates/workspace-template/upgrade.sh web/ ~/templates/web-template       v1.1
 #
 # Base version source:
-#   .  (workspace root) → package.json templateVersions.workspace
+#   .  (workspace root) → package.json templateVersions.workspace and the root .base-version
+#                         (bootstrap.sh writes both; the newer is read, both are advanced)
 #   api/ or web/        → <target>/.base-version  (written by their bootstrap.sh)
+#
+# The workspace root is `.` when run by hand, or its absolute path (a platform update passes that).
 #
 # Never replaces or deletes a file the project changed since OLD: text is 3-way merged, and a
 # changed binary, or a changed file the template deletes, stays as it is — printed as `KEPT: <path>`.
@@ -25,19 +28,36 @@ git -C "$TEMPLATE" fetch --tags --quiet || true
 
 # ── resolve base version ──────────────────────────────────────────────────────
 
-if [[ "$TARGET" == "." || "$TARGET" == "" ]]; then
-  # Workspace root: base version lives in package.json
-  PKG="$(pwd)/package.json"
+TARGET_DIR="${TARGET:-.}"
+ROOT="$(git -C "$TARGET_DIR" rev-parse --show-toplevel 2>/dev/null || true)"
+AT_GIT_ROOT=""
+if [[ -n "$ROOT" && "$(cd "$TARGET_DIR" && pwd -P)" == "$(cd "$ROOT" && pwd -P)" ]]; then AT_GIT_ROOT=1; fi
+WORKSPACE_ROOT=""
+if [[ "$TARGET_DIR" == "." || -n "$AT_GIT_ROOT" ]]; then WORKSPACE_ROOT=1; fi
+
+if [[ -n "$WORKSPACE_ROOT" ]]; then
+  # Workspace root: the version is recorded twice, and an older upgrade.sh advanced only
+  # package.json — so the root .base-version can lag behind it. Take the newer of the two
+  # (a vN.M tag beats a SHA; a tie goes to package.json).
+  PKG="$TARGET_DIR/package.json"
   [[ -f "$PKG" ]] || { echo "No package.json found — run from the workspace root."; exit 1; }
-  OLD="$(python3 -c "import json; print(json.load(open('$PKG')).get('templateVersions',{}).get('workspace',''))")"
+  OLD="$(python3 - "$PKG" "$TARGET_DIR/.base-version" <<'PYEOF'
+import json, os, re, sys
+recorded = [json.load(open(sys.argv[1])).get("templateVersions", {}).get("workspace", "")]
+if os.path.exists(sys.argv[2]):
+    recorded.append(open(sys.argv[2]).read().strip())
+def order(v):
+    m = re.fullmatch(r"v(\d+)\.(\d+)", v)
+    return (int(m[1]), int(m[2])) if m else (-1, -1)
+print(max((v for v in recorded if v), key=order, default=""))
+PYEOF
+)"
   [[ -n "$OLD" ]] || { echo "templateVersions.workspace not found in package.json"; exit 1; }
-  TARGET_DIR="."
 else
   # Subdirectory (api/ or web/): base version in <target>/.base-version
   BASE_FILE="$TARGET/.base-version"
   [[ -f "$BASE_FILE" ]] || { echo "Missing $BASE_FILE — was $TARGET bootstrapped from the template?"; exit 1; }
   OLD="$(cat "$BASE_FILE")"
-  TARGET_DIR="$TARGET"
 fi
 
 IGNORE_FILE="$TARGET_DIR/.templateignore"
@@ -110,23 +130,25 @@ done
 # regardless, so drop them from it here. Idempotent — a no-op once they're gone.
 
 # The workspace root only — a platform update passes it as an absolute path, not `.`.
-ROOT="$(git -C "$TARGET_DIR" rev-parse --show-toplevel 2>/dev/null || true)"
-if [[ -n "$ROOT" && "$(cd "$TARGET_DIR" && pwd -P)" == "$(cd "$ROOT" && pwd -P)" ]]; then
+if [[ -n "$AT_GIT_ROOT" ]]; then
   git -C "$ROOT" rm -r --cached --quiet --ignore-unmatch -- test-results playwright-report blob-report || true
 fi
 
 # ── record new version ────────────────────────────────────────────────────────
+# The workspace root advances both records: Sapilon reads the root .base-version first, so
+# leaving it behind kept the project reporting — and Live offering — the version it had left.
 
-if [[ "$TARGET" == "." || "$TARGET" == "" ]]; then
-  python3 - <<PYEOF
-import json
-with open("package.json") as f:
+if [[ -n "$WORKSPACE_ROOT" ]]; then
+  python3 - "$TARGET_DIR/package.json" "$NEW" <<'PYEOF'
+import json, sys
+with open(sys.argv[1]) as f:
     pkg = json.load(f)
-pkg.setdefault("templateVersions", {})["workspace"] = "$NEW"
-with open("package.json", "w") as f:
+pkg.setdefault("templateVersions", {})["workspace"] = sys.argv[2]
+with open(sys.argv[1], "w") as f:
     json.dump(pkg, f, indent=2)
     f.write("\n")
 PYEOF
+  [[ ! -f "$TARGET_DIR/.base-version" ]] || echo "$NEW" > "$TARGET_DIR/.base-version"
 else
   echo "$NEW" > "$TARGET/.base-version"
 fi
