@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "version": "v2.137",
+  "released": "2026-11-10",
+  "impact": "internal",
+  "title": "Internal Documentation Catch-Up",
+  "summary": "This release contains only internal maintenance work to backfill release notes from the previous version, with no changes to app functionality.",
+  "highlights": [
+    {
+      "kind": "improvement",
+      "text": "Internal release notes updated to cover the previous version."
+    }
+  ],
+  "breaking": []
+}
