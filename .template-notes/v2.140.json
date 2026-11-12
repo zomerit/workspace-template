@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "version": "v2.140",
+  "released": "2026-11-12",
+  "impact": "internal",
+  "title": "Internal tooling guidance updated",
+  "summary": "Internal documentation for the AI coding assistant was updated to clarify rules around adding and changing project scripts.",
+  "highlights": [
+    {
+      "kind": "improvement",
+      "text": "Clearer internal rules for how project scripts can be safely added or changed."
+    }
+  ],
+  "breaking": []
+}
