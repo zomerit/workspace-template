@@ -26,9 +26,9 @@ Root scaffold for a project workspace that uses `api-template` + `web-template`.
 Clone all three templates once (keep them as long-lived local sources):
 
 ```bash
-git clone git@github.com:farhadjalali/workspace-template.git ~/templates/workspace-template
-git clone git@github.com:farhadjalali/api-template.git       ~/templates/api-template
-git clone git@github.com:farhadjalali/web-template.git       ~/templates/web-template
+git clone https://github.com/zomerit/workspace-template.git ~/templates/workspace-template
+git clone https://github.com/zomerit/api-template.git       ~/templates/api-template
+git clone https://github.com/zomerit/web-template.git       ~/templates/web-template
 ```
 
 Create a project:
@@ -114,3 +114,14 @@ pass the one version to all three layers.
 
 `src/_internal/` and `.claude/*.md` are always replaced wholesale.
 All other files are 3-way merged — conflicts only surface on genuine overlap.
+
+## Contributing
+
+Bug reports and pull requests are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md) for how
+these templates are built and merged downstream, [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)
+for how we treat each other, and [SECURITY.md](SECURITY.md) for reporting a vulnerability
+privately.
+
+## License
+
+[MIT](LICENSE) — use it for anything, including commercially. No warranty.

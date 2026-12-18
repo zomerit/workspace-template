@@ -40,7 +40,7 @@ WEB_TMPL="${WEB_TEMPLATE_DIR:-$SIBLING_DIR/web-template}"
 
 [[ -d "$WEB_TMPL" ]] || {
   echo "Error: web-template not found at $WEB_TMPL"
-  echo "Clone it first:  git clone git@github.com:farhadjalali/web-template.git $WEB_TMPL"
+  echo "Clone it first:  git clone https://github.com/zomerit/web-template.git $WEB_TMPL"
   exit 1
 }
 

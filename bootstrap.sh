@@ -8,8 +8,8 @@
 # Usage: ./bootstrap.sh <project-dir> <web-template-dir> [api-template-dir]
 #
 # Example (clone templates once, then bootstrap any number of projects):
-#   git clone git@github.com:farhadjalali/workspace-template.git ~/templates/workspace-template
-#   git clone git@github.com:farhadjalali/web-template.git       ~/templates/web-template
+#   git clone https://github.com/zomerit/workspace-template.git ~/templates/workspace-template
+#   git clone https://github.com/zomerit/web-template.git       ~/templates/web-template
 #
 #   ~/templates/workspace-template/bootstrap.sh ~/my-project ~/templates/web-template
 set -euo pipefail
@@ -25,7 +25,7 @@ mkdir -p "$TARGET"
 # Install workspace root files (exclude template-maintenance scripts)
 git -C "$TMPL" ls-files | while IFS= read -r f; do
   case "$f" in
-    bootstrap.sh|create-project.sh|upgrade.sh|.templateignore|.base-version|README.md) continue ;;
+    bootstrap.sh|create-project.sh|upgrade.sh|.templateignore|.base-version|LICENSE|CONTRIBUTING.md|SECURITY.md|CODE_OF_CONDUCT.md|README.md) continue ;;
   esac
   mkdir -p "$TARGET/$(dirname "$f")"
   cp "$TMPL/$f" "$TARGET/$f"
