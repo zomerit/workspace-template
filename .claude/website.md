@@ -41,7 +41,7 @@ Do not change the five lines of `astro.config.mjs` that carry the contract (`out
   description, canonical URL, Open Graph and Twitter tags, favicon, `lang`. Pass `title`,
   `description` and `image` as props; never hand-write meta tags in a page.
 - **Site-wide facts live in `src/site.json`** (name, default title and description, social image,
-  locale). The Website page in Sapilon edits that file, so keep it JSON and keep those five keys.
+  locale). The Website page in Zomerit edits that file, so keep it JSON and keep those five keys.
   The business's own facts (address, phone, opening hours, prices) belong in one data module under
   `src/data/`, imported wherever they appear — never retyped in several pages.
 - **One `h1` per page**, and headings in order (`h2` under `h1`, never skipping a level).

@@ -159,7 +159,7 @@ if [[ -n "$AT_GIT_ROOT" ]]; then
 fi
 
 # ── record new version ────────────────────────────────────────────────────────
-# The workspace root advances both records: Sapilon reads the root .base-version first, so
+# The workspace root advances both records: Zomerit reads the root .base-version first, so
 # leaving it behind kept the project reporting — and Live offering — the version it had left.
 
 if [[ -n "$WORKSPACE_ROOT" ]]; then

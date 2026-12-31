@@ -68,7 +68,7 @@ with open(pkg_path, "w") as f:
     f.write("\n")
 PYEOF
 
-# Record workspace version so upgrade.sh and the Sapilon API can track it
+# Record workspace version so upgrade.sh and the Zomerit API can track it
 echo "$VERSION" > "$TARGET/.base-version"
 
 echo ""
