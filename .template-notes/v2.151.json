@@ -3,8 +3,13 @@
   "version": "v2.151",
   "released": "2026-12-31",
   "impact": "visible",
-  "title": "v2.151",
-  "summary": "",
-  "highlights": [],
+  "title": "Updates leave deleted files alone",
+  "summary": "A platform update no longer brings back files your project deleted, or adds files that were never meant for projects.",
+  "highlights": [
+    {
+      "kind": "fix",
+      "text": "Platform updates no longer bring back files your project deleted."
+    }
+  ],
   "breaking": []
 }
